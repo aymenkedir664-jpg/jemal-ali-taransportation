@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JEMAL ALI TRANSPORTATION</title>
+<style>
+:root{--navy:#082e61;--blue:#0872df;--bg:#eaf2fc;--ink:#17233b;--border:#c9d9ed;--green:#15933f;--orange:#ed7b00;--purple:#6717b7;--red:#e4242b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.top{min-height:175px;background:linear-gradient(110deg,#dcecff,#fff 48%,#b8d8ff);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-bottom:5px solid #163d70;padding:12px 16px}
+.brand{text-align:center;z-index:1}
+.brand h1{font-size:clamp(30px,5vw,65px);margin:0;font-weight:900;letter-spacing:2px;color:#0b3470}
+.brand h2{font-size:clamp(22px,3.5vw,43px);margin:0;color:#db202c;font-weight:900}
+.brand p{margin:6px 0;font:italic bold 20px Georgia;color:#122b55}
+.truckart{position:absolute;left:1%;bottom:0;font-size:75px;user-select:none}
+.roadart{position:absolute;right:2%;font-size:70px;user-select:none}
+.userbox{position:absolute;right:14px;top:12px;background:#0b3470;color:#fff;padding:10px 12px;border-radius:10px;z-index:2;text-align:right;box-shadow:0 3px 10px rgba(0,0,0,0.18)}
+.layout{display:flex;min-height:calc(100vh - 215px)}
+.sidebar{width:245px;background:#092c59;color:#fff;flex-shrink:0;padding-top:6px}
+.navbtn{display:flex;align-items:center;width:100%;padding:14px 16px;border:0;border-bottom:1px solid rgba(255,255,255,0.06);background:transparent;color:#fff;text-align:left;font-size:15px;font-weight:600;cursor:pointer}
+.navbtn:hover,.navbtn.active{background:#0872df}
+.navbtn.newtrip-tab{background:#0d4991;border-left:4px solid #38bdf8}
+.navbtn.newtrip-tab:hover,.navbtn.newtrip-tab.active{background:#0872df;border-left-color:#fff}
+.navbtn span{display:inline-block;width:28px;flex-shrink:0}
+.main{flex:1;padding:18px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:12px;margin-bottom:18px}
+.cards-4{grid-template-columns:repeat(4,minmax(140px,1fr))}
+.card{border-radius:14px;padding:15px;color:#fff;display:flex;align-items:center;gap:10px;min-height:90px;box-shadow:0 2px 6px rgba(0,0,0,0.08)}
+.card .icon{font-size:35px;flex-shrink:0}
+.card .label{font-size:14px;min-width:0}
+.card strong{font-size:21px;display:block;margin-top:4px;word-break:break-word}
+.c1{background:#0968c6}.c2{background:#16883c}.c3{background:#086b28}.c4{background:#ed7b00}.c5{background:#6717b7}
+.panel{background:#fff;border:1px solid #b8d1ef;border-radius:13px;margin-bottom:17px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.panelhead{background:#0b4d9f;color:#fff;padding:12px 16px;font-size:19px;font-weight:bold;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.formgrid{padding:16px;display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:13px;align-items:end}
+.field label{display:flex;justify-content:space-between;align-items:center;font-weight:bold;margin:0 0 6px;font-size:14px;gap:4px}
+.field input,.field select,.field textarea{width:100%;min-height:42px;padding:9px 10px;border:1px solid #c4cbd5;border-radius:6px;font-size:15px;background:#fff;color:#17233b;font-family:inherit}
+.field textarea{min-height:76px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#0872df;box-shadow:0 0 0 3px rgba(8,114,223,0.14)}
+.field input[readonly]{background:#eaf3ff;font-weight:bold;color:#063e82;border-color:#93c5fd}
+.field input.bal-field[readonly]{background:#e6f9ed;color:#167239;border-color:#86efac}
+.field input[type="date"]{color-scheme:light;cursor:pointer}
+.calc-row{display:flex;gap:6px;align-items:stretch}
+.calc-row select.op-select{width:118px;flex-shrink:0;font-weight:bold;background:#f0f7ff;border-color:#93c5fd;color:#0b3470;padding:8px 6px}
+.autotag{font-weight:normal;font-size:12px;color:#0872df;display:inline-flex;align-items:center;gap:4px;cursor:pointer;user-select:none}
+.autotag input{width:auto;min-height:auto;margin:0;cursor:pointer}
+.buttons{grid-column:1/-1;display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:4px}
+.btn{padding:10px 16px;border:0;border-radius:7px;color:#fff;font-weight:bold;cursor:pointer;font-size:15px}
+.save{background:#15933f}.clear{background:#0872df}.backbtn{background:#334155}
+.tablewrap{overflow:auto;padding:0 3px 10px}
+table{width:100%;border-collapse:collapse;min-width:1360px;font-size:14px}
+th{background:#0b4d9f;color:#fff;padding:9px 7px;white-space:nowrap}
+td{border:1px solid #d5dfeb;padding:7px;text-align:center;white-space:nowrap}
+tbody tr:nth-child(even){background:#f2f7fd}
+.smallbtn{border:0;border-radius:5px;padding:6px 9px;cursor:pointer;margin:0 2px;font-weight:bold;font-size:13px}
+.edit{background:#0872df;color:#fff}.del{background:#e4242b;color:#fff}.openbtn{background:#15933f;color:#fff}
+.view{display:none}.view.active{display:block}
+.footer{background:#072d61;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
+.reportbox{padding:18px;line-height:1.6}
+.login{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#062855,#0872df);padding:16px}
+.loginbox{width:min(410px,92vw);background:#fff;padding:26px;border-radius:15px;box-shadow:0 10px 35px rgba(0,0,0,0.22)}
+.loginbox h1{color:#0b3470;text-align:center;margin-top:0}
+.loginbox input,.loginbox select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccd6e5;border-radius:7px;font-size:16px;background:#fff;color:#17233b}
+.loginbox button{width:100%;padding:12px;background:#0872df;border:0;color:#fff;border-radius:7px;font-size:17px;cursor:pointer;font-weight:bold}
+.notice{color:#b21b1b;text-align:center;min-height:20px;margin-top:6px;font-weight:bold}
+.searchbar{padding:7px 10px;border-radius:6px;border:1px solid #93c5fd;font-size:14px;min-width:220px;color:#17233b;background:#fff}
+
+.drivers-toolbar{padding:14px 16px;background:#f4f8ff;border-bottom:1px solid #d4e3f5;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.drivers-grid{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:12px}
+.driver-tile{background:#f9fbff;border:1px solid #c5daf3;border-radius:11px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;cursor:pointer;transition:border-color 0.15s ease,transform 0.12s ease,box-shadow 0.15s ease}
+.driver-tile:hover{border-color:#0872df;transform:translateY(-2px);box-shadow:0 4px 12px rgba(8,114,223,0.12)}
+.driver-tile-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.driver-num{background:#0b3470;color:#fff;font-size:12px;font-weight:bold;padding:3px 8px;border-radius:999px}
+.driver-plate-pill{background:#e2efff;color:#08428c;font-size:12px;font-weight:bold;padding:3px 8px;border-radius:6px}
+.driver-tile-name{font-size:16px;font-weight:800;color:#0b2d5c}
+.driver-tile-meta{font-size:12px;color:#4e607c;display:flex;flex-wrap:wrap;gap:8px}
+
+.driver-workspace{padding:16px;background:#f3f8ff}
+.workspace-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:#fff;border:1px solid #c5daf3;border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.workspace-title{font-size:19px;font-weight:900;color:#082e61}
+.workspace-sub{font-size:13px;color:#4e607c;margin-top:3px}
+.tiktok-plus-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.plus-upload-btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#0872df,#0b3470);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(8,114,223,0.28)}
+.plus-upload-btn:hover{filter:brightness(1.06)}
+.plus-badge{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#0872df;font-size:20px;font-weight:900;line-height:1}
+
+.composer-card{background:#fff;border:2px solid #93c5fd;border-radius:12px;padding:16px;margin-bottom:14px}
+.composer-title{font-size:16px;font-weight:800;color:#0b3470;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+
+.well-subgrid{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:14px;margin-top:14px}
+.subpanel{background:#fff;border:1px solid #c5daf3;border-radius:11px;padding:14px}
+.subpanel h3{margin:0 0 10px;font-size:16px;color:#0b3470;display:flex;align-items:center;gap:6px}
+.mini-grid{display:grid;grid-template-columns:repeat(2,minmax(120px,1fr));gap:10px}
+.pdf-list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.pdf-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid #d5e3f5;border-radius:8px;background:#f8fbff;font-size:13px}
+.pdf-link{color:#0872df;font-weight:bold;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;font-size:13px}
+.pdf-link:hover{text-decoration:underline}
+
+.records-stack{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:14px;margin-top:14px}
+.entry-card{border:1px solid #d5e3f5;border-radius:10px;padding:12px;background:#f9fbff;margin-bottom:10px}
+.entry-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#082e61;margin-bottom:6px}
+.entry-meta{font-size:13px;color:#334155;line-height:1.5}
+.contract-parties{font-size:12px;font-weight:700;color:#0b4d9f;background:#eaf3ff;padding:4px 8px;border-radius:6px;display:inline-block;margin-bottom:6px}
+.lock-badge{font-size:12px;font-weight:700;color:#0b3470;background:#e2efff;padding:4px 9px;border-radius:999px;display:inline-block}
+.empty-note{padding:16px;text-align:center;color:#5a6b85;font-size:14px}
+
+@media(max-width:1100px){
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .cards-4{grid-template-columns:repeat(2,1fr)}
+  .formgrid{grid-template-columns:repeat(3,1fr)}
+  .well-subgrid,.records-stack{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .top{min-height:145px}
+  .truckart,.roadart{font-size:38px}
+  .brand p{font-size:14px}
+  .userbox{font-size:12px;right:5px;top:5px;padding:6px}
+  .layout{display:block}
+  .sidebar{width:100%;display:flex;overflow-x:auto}
+  .navbtn{min-width:max-content;padding:11px 13px}
+  .main{padding:9px}
+  .cards{grid-template-columns:repeat(2,1fr);gap:7px}
+  .card{min-height:72px;padding:8px}
+  .card .icon{font-size:26px}
+  .card .label{font-size:12px}
+  .card strong{font-size:17px}
+  .formgrid{grid-template-columns:1fr 1fr;padding:11px}
+  .mini-grid{grid-template-columns:1fr}
+  .panelhead{font-size:17px}
+  .footer{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="login">
+  <div class="loginbox">
+    <h1>🚛 JEMAL ALI<br>TRANSPORTATION</h1>
+    <input id="loginPhone" type="tel" placeholder="Phone Number (For Saved Users)" autocomplete="tel" oninput="onLoginCredInput()">
+    <input id="loginPin" type="password" placeholder="PIN (2438 alone or saved user PIN)" autocomplete="off" oninput="onLoginCredInput()">
+    <div id="driverSelectWrap" style="display:none">
+      <select id="loginDriverSelect"></select>
+    </div>
+    <button id="loginBtn" type="button" onclick="window.jatLogin()">Login</button>
+    <div id="loginMsg" class="notice"></div>
+  </div>
+</div>
+
+<div id="app" style="display:none">
+  <header class="top">
+    <div class="truckart">🚛</div>
+    <div class="brand">
+      <h1>JEMAL ALI</h1>
+      <h2>TRANSPORTATION</h2>
+      <p>Safe Journey... Prosperous Business...</p>
+    </div>
+    <div class="roadart">🌍 🛣️</div>
+    <div class="userbox">
+      👤 <span id="welcomeName">Admin</span><br>
+      <button id="logoutBtn" type="button" style="margin-top:7px;background:#e21d24;color:#fff;border:0;padding:7px 13px;border-radius:6px;cursor:pointer;font-weight:bold" onclick="window.jatLogout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+
+      <!-- 33 DRIVERS DIRECTORY & INDIVIDUAL DRIVER WORKSPACE -->
+      <section id="newTripDrivers" class="view">
+        <div class="panel">
+          <div class="panelhead">
+            <span>🚚 33 Drivers — Click Any Driver to Enter Inside</span>
+            <span class="lock-badge">🔒 Admin-Locked Contracts &amp; Registry</span>
+          </div>
+
+          <div id="driversDirectoryView">
+            <div class="drivers-toolbar">
+              <div><b>33 Drivers Directory</b></div>
+              <input id="driverDirectorySearch" class="searchbar" placeholder="Search..." oninput="renderDriverCards()">
+            </div>
+            <div id="driversDirectoryGrid" class="drivers-grid"></div>
+          </div>
+
+          <div id="driverWorkspaceView" class="driver-workspace" style="display:none">
+            <div class="workspace-top">
+              <div>
+                <div class="workspace-title" id="wsHeaderTitle">Driver Name</div>
+                <div class="workspace-sub" id="wsHeaderSub">Phone: — · Truck Plate: — · Trailer / Tow: — · Contract: Driver &amp; Jemal Ali Transportation</div>
+              </div>
+              <div class="tiktok-plus-bar">
+                <button type="button" class="plus-upload-btn" onclick="openDriverUploadComposer()">
+                  <span class="plus-badge">+</span>
+                  <span>Upload FDC / Individual Contract / PDF</span>
+                </button>
+                <button type="button" class="btn backbtn" id="backTo33Btn" onclick="backTo33Drivers()">← Back to 33 Drivers</button>
+              </div>
+            </div>
+
+            <div id="driverUploadComposer" class="composer-card">
+              <div class="composer-title">
+                <span>➕ Add New Record Inside This Driver (FDC / Individual Contract / PDF)</span>
+                <span style="font-size:12px;color:#4e607c;font-weight:normal">Delivers to this driver only · Contract stays strictly between this driver &amp; Jemal Ali Transportation</span>
+              </div>
+
+              <form id="driverInsideForm" class="formgrid" style="padding:0">
+                <input type="hidden" id="wsEditFdcId">
+                <div class="field">
+                  <label>Select Driver</label>
+                  <select id="wsDriverSelect" onchange="switchWorkspaceDriver(this.value)"></select>
+                </div>
+                <div class="field">
+                  <label>Driver Name (የሾፌሩ ስም)</label>
+                  <input id="wsDriverName" required placeholder="Driver full name">
+                </div>
+                <div class="field">
+                  <label>Phone Number (ስልክ ቁጥር)</label>
+                  <input id="wsPhone" type="tel" placeholder="Phone number">
+                </div>
+                <div class="field">
+                  <label>Truck Plate No (ዋና መኪና)</label>
+                  <input id="wsPlate" list="vehiclePlateList" required placeholder="Truck plate no">
+                </div>
+
+                <div class="field">
+                  <label>Trailer / Tow Name (ተሳቢ ተጎታች ስም)</label>
+                  <input id="wsTrailerName" placeholder="Trailer / tow name">
+                </div>
+                <div class="field">
+                  <label>Trailer Plate No (ተሳቢ ታርጋ)</label>
+                  <input id="wsTrailerPlate" list="trailerPlateList" placeholder="Trailer plate no">
+                </div>
+                <div class="field">
+                  <label>FDC NO</label>
+                  <input id="wsFdc" type="text" required placeholder="FDC no">
+                </div>
+                <div class="field">
+                  <label>Fr No</label>
+                  <input id="wsFrNo" required placeholder="Fr no">
+                </div>
+
+                <div class="field">
+                  <label>Departure</label>
+                  <input id="wsFrom" required value="A/A">
+                </div>
+                <div class="field">
+                  <label>Destination</label>
+                  <input id="wsTo" required placeholder="Destination">
+                </div>
+                <div class="field">
+                  <label>Customer Name</label>
+                  <input id="wsCustomer" required value="Jemal Ali">
+                </div>
+                <div class="field">
+                  <label>Item</label>
+                  <input id="wsItem" required placeholder="Item">
+                </div>
+
+                <div class="field">
+                  <label>Dispatched Date</label>
+                  <input id="wsDate" type="date" required>
+                </div>
+                <div class="field">
+                  <label>Qty/L/PCS (Value 1)</label>
+                  <input id="wsQty" type="number" step="any" required value="0" oninput="wsCalc()">
+                </div>
+                <div class="field">
+                  <label>Tariff / Value 2 (ETB)</label>
+                  <input id="wsTariff" type="number" step="any" inputmode="decimal" required value="0" oninput="wsCalc()">
+                </div>
+                <div class="field">
+                  <label>
+                    <span>Total Payment (ETB)</span>
+                    <span class="autotag"><input type="checkbox" id="wsAutoAmount" checked onchange="toggleWsAuto()"> Auto</span>
+                  </label>
+                  <div class="calc-row">
+                    <select id="wsCalcOp" class="op-select" onchange="wsCalc()" title="Calculation Operation">
+                      <option value="mul">× Multiply</option>
+                      <option value="add">+ Plus</option>
+                      <option value="sub">− Minus</option>
+                      <option value="div">÷ Divide</option>
+                    </select>
+                    <input id="wsAmountInput" type="number" step="any" value="0" readonly oninput="wsCalc()">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label>Payment Method</label>
+                  <select id="wsPayment">
+                    <option>Cash</option>
+                    <option>Bank</option>
+                    <option>Credit</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Expense (ETB)</label>
+                  <input id="wsExpense" type="number" min="0" step="any" value="0" oninput="wsCalc()">
+                </div>
+                <div class="field">
+                  <label>
+                    <span>Balance (ETB)</span>
+                    <span class="autotag"><input type="checkbox" id="wsAutoBalance" checked onchange="toggleWsAuto()"> Auto</span>
+                  </label>
+                  <input id="wsBalanceInput" class="bal-field" type="number" step="any" value="0" readonly>
+                </div>
+                <div class="field">
+                  <label>Remark</label>
+                  <input id="wsRemark" placeholder="Optional note / remark">
+                </div>
+
+                <div class="field" style="grid-column:1/-1">
+                  <label>Individual Contract Note (Only This Driver &amp; Jemal Ali Transportation)</label>
+                  <textarea id="wsContractNote" placeholder="Write individual agreement/contract details for this specific driver & Jemal Ali Transportation..."></textarea>
+                </div>
+
+                <div class="buttons">
+                  <button type="submit" class="btn save">💾 Save</button>
+                  <button type="button" class="btn clear" onclick="clearWorkspaceForm()">↻ Clear</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="well-subgrid">
+              <div class="subpanel">
+                <h3>🛞 Driver Name, Phone, Truck, Trailer / Tow &amp; Representative</h3>
+                <div class="mini-grid">
+                  <div class="field">
+                    <label>Driver Name (የሾፌሩ ስም)</label>
+                    <input id="dMetaName" placeholder="Driver full name">
+                  </div>
+                  <div class="field">
+                    <label>Phone Number (ስልክ ቁጥር)</label>
+                    <input id="dMetaPhone" type="tel" placeholder="Phone number">
+                  </div>
+                  <div class="field">
+                    <label>Trailer / Tow Name (ተሳቢ ተጎታች ስም)</label>
+                    <input id="dMetaTrailerName" placeholder="Trailer / tow name">
+                  </div>
+                  <div class="field">
+                    <label>Truck Plate No (ዋና መኪና)</label>
+                    <input id="dMetaTruckPlate" placeholder="Truck plate no">
+                  </div>
+                  <div class="field">
+                    <label>Trailer Plate No (ተሳቢ ታርጋ)</label>
+                    <input id="dMetaTrailerPlate" placeholder="Trailer plate no">
+                  </div>
+                  <div class="field">
+                    <label>Wheels Count / Type</label>
+                    <input id="dMetaWheels" placeholder="Wheels count / type">
+                  </div>
+                  <div class="field">
+                    <label>Wheel Status</label>
+                    <input id="dMetaWheelStatus" placeholder="Wheel status">
+                  </div>
+                  <div class="field">
+                    <label>Representative Name</label>
+                    <input id="dMetaRepName" placeholder="Representative name">
+                  </div>
+                  <div class="field" style="grid-column:1/-1">
+                    <label>Representative Phone / ID</label>
+                    <input id="dMetaRepPhone" placeholder="Phone or ID">
+                  </div>
+                </div>
+                <div style="margin-top:10px;display:flex;justify-content:flex-end">
+                  <button type="button" class="btn save" style="padding:8px 14px;font-size:14px" onclick="saveDriverMeta()">💾 Save</button>
+                </div>
+              </div>
+
+              <div class="subpanel">
+                <h3>📄 Driver PDFs &amp; Individual Contracts PDF (Upload)</h3>
+                <div class="field">
+                  <label>Upload PDF File (Individual Contract / FDC / Plate Book PDF)</label>
+                  <input id="driverPdfInput" type="file" accept="application/pdf,.pdf" multiple onchange="handleDriverPdfUpload(event)">
+                </div>
+                <div id="driverPdfList" class="pdf-list"></div>
+              </div>
+            </div>
+
+            <div class="records-stack">
+              <div class="subpanel">
+                <h3>🧾 Saved FDC Records (Delivered to This Driver)</h3>
+                <div id="wsFdcList"></div>
+              </div>
+              <div class="subpanel">
+                <h3>📜 Individual Contracts (This Driver &amp; Jemal Ali Transportation Only)</h3>
+                <div id="wsContractsList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <datalist id="vehiclePlateList"></datalist>
+        <datalist id="trailerPlateList"></datalist>
+      </section>
+
+      <!-- ADMIN DASHBOARD -->
+      <section id="dashboard" class="view">
+        <div class="cards">
+          <div class="card c1"><span class="icon">👤</span><div class="label">Active Drivers<strong id="driverCount">0</strong></div></div>
+          <div class="card c2"><span class="icon">🛣️</span><div class="label">Total Trips<strong id="tripCount">0</strong></div></div>
+          <div class="card c3"><span class="icon">💰</span><div class="label">Total Payment<strong id="incomeTotal">0 ETB</strong></div></div>
+          <div class="card c4"><span class="icon">👛</span><div class="label">Total Expense<strong id="expenseTotal">0 ETB</strong></div></div>
+          <div class="card c5"><span class="icon">⚖️</span><div class="label">Balance<strong id="balanceTotal">0 ETB</strong></div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panelhead">📊 All Trips Overview</div>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th><th>Truck Plate</th><th>Trailer / Tow Name</th><th>Trailer Plate</th><th>Driver Name</th><th>Phone</th><th>Departure</th><th>Destination</th><th>Customer Name</th><th>Fr No</th><th>FDC NO</th><th>Item</th><th>Dispatched Date</th><th>Qty/L/PCS</th><th>Unit Price/Tariff</th><th>Total Payment</th><th>Expense</th><th>Balance</th><th>Remark</th>
+                </tr>
+              </thead>
+              <tbody id="dashboardAllRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- DRIVERS MANAGEMENT (NAME, PHONE & PIN REGISTRY) -->
+      <section id="drivers" class="view">
+        <div class="panel">
+          <div class="panelhead">👥 Drivers Management — 33 Drivers (Names, Phone Numbers &amp; PINs)</div>
+          <p class="reportbox">Enter each driver's full name, phone number, trailer/tow name, plates, and their own PIN, then click <b>Save</b>. Once saved, each driver logs in with their saved phone number and their own PIN.</p>
+          <div class="tablewrap">
+            <table style="min-width:1320px">
+              <thead><tr><th>NO.</th><th>DRIVER NAME</th><th>PHONE NUMBER</th><th>TRAILER / TOW NAME</th><th>TRUCK PLATE (ዋና)</th><th>TRAILER PLATE (ተሳቢ)</th><th>PIN</th><th>ACTIONS</th></tr></thead>
+              <tbody id="driverRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VEHICLE REGISTRATION -->
+      <section id="vehicles" class="view">
+        <div class="panel">
+          <div class="panelhead">🚘 Vehicle Registration — Trucks &amp; Trailers (<span id="vehicleCount">0</span>)</div>
+          <p class="reportbox">Register and manage <b>Truck Plate No (ዋና መኪና)</b>, <b>Trailer / Tow Name</b>, <b>Trailer Plate No (ተሳቢ ታርጋ)</b>, vehicle type/model, capacity, and status.</p>
+          <div class="tablewrap">
+            <table style="min-width:1280px">
+              <thead><tr><th>NO.</th><th>TRUCK PLATE NO (ዋና)</th><th>TRAILER / TOW NAME</th><th>TRAILER PLATE NO (ተሳቢ)</th><th>VEHICLE TYPE / MODEL</th><th>CAPACITY</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
+              <tbody id="vehicleRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRIPS OVERVIEW -->
+      <section id="trips" class="view">
+        <div class="panel">
+          <div class="panelhead">🚚 All Trips</div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>No</th><th>Truck Plate</th><th>Trailer / Tow Name</th><th>Trailer Plate</th><th>Driver Name</th><th>Phone</th><th>Departure</th><th>Destination</th><th>Customer Name</th><th>Fr No</th><th>FDC NO</th><th>Item</th><th>Dispatched Date</th><th>Qty/L/PCS</th><th>Unit Price/Tariff</th><th>Total Payment</th><th>Expense</th><th>Balance</th><th>Remark</th></tr></thead>
+              <tbody id="tripsPageRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTORY -->
+      <section id="history" class="view">
+        <div class="panel">
+          <div class="panelhead">📋 Trip History</div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>No</th><th>Truck Plate</th><th>Trailer / Tow Name</th><th>Trailer Plate</th><th>Driver Name</th><th>Phone</th><th>Departure</th><th>Destination</th><th>Customer Name</th><th>Fr No</th><th>FDC NO</th><th>Item</th><th>Dispatched Date</th><th>Qty/L/PCS</th><th>Unit Price/Tariff</th><th>Total Payment</th><th>Expense</th><th>Balance</th><th>Remark</th></tr></thead>
+              <tbody id="historyRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPORTS & SETTINGS -->
+      <section id="income" class="view"><div class="panel"><div class="panelhead">💰 Income Report</div><div class="reportbox" id="incomeReport"></div></div></section>
+      <section id="expense" class="view"><div class="panel"><div class="panelhead">💵 Expense Report</div><div class="reportbox" id="expenseReport"></div></div></section>
+      <section id="balance" class="view"><div class="panel"><div class="panelhead">⚖️ Balance Report</div><div class="reportbox" id="balanceReport"></div></div></section>
+      <section id="settings" class="view">
+        <div class="panel">
+          <div class="panelhead">⚙️ Settings / Export</div>
+          <div class="reportbox">
+            <p>Download your trip records as an Excel-compatible CSV spreadsheet file.</p>
+            <button type="button" class="btn clear" onclick="exportCSV()">⬇ Export Trip Data (CSV)</button>
+            <p><b>Total Drivers:</b> 33 (Unique PINs, excluding 1122 and 2438)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DRIVER PORTAL -->
+      <section id="driverHome" class="view">
+        <div class="cards cards-4">
+          <div class="card c1"><span class="icon">👤</span><div class="label">My Trips<strong id="myTripCount">0</strong></div></div>
+          <div class="card c2"><span class="icon">💰</span><div class="label">My Total Payment<strong id="myAmount">0 ETB</strong></div></div>
+          <div class="card c4"><span class="icon">⛽</span><div class="label">My Expenses<strong id="myExpense">0 ETB</strong></div></div>
+          <div class="card c5"><span class="icon">⚖️</span><div class="label">My Balance<strong id="myBalance">0 ETB</strong></div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panelhead">➕ Add My Trip</div>
+          <form id="driverTripForm" class="formgrid">
+            <div class="field"><label>Truck Plate No (ዋና መኪና)</label><input id="dPlate" list="vehiclePlateList" required placeholder="Truck plate no"></div>
+            <div class="field"><label>Trailer / Tow Name (ተሳቢ ተጎታች ስም)</label><input id="dTrailerName" placeholder="Trailer / tow name"></div>
+            <div class="field"><label>Trailer Plate No (ተሳቢ ታርጋ)</label><input id="dTrailerPlate" list="trailerPlateList" placeholder="Trailer plate no"></div>
+            <div class="field"><label>Departure</label><input id="dFrom" required value="A/A"></div>
+            <div class="field"><label>Destination</label><input id="dTo" required placeholder="Destination"></div>
+            <div class="field"><label>Customer Name</label><input id="dCustomer" required value="Jemal Ali"></div>
+            <div class="field"><label>Fr No</label><input id="dFrNo" required placeholder="Fr no"></div>
+            <div class="field"><label>FDC NO</label><input id="dFdc" type="text" required placeholder="FDC no"></div>
+            <div class="field"><label>Item</label><input id="dItem" required placeholder="Item"></div>
+            <div class="field"><label>Dispatched Date</label><input id="dDate" type="date" required></div>
+            <div class="field"><label>Qty/L/PCS (Value 1)</label><input id="dQty" type="number" step="any" required value="0" oninput="driverCalc()"></div>
+            <div class="field"><label>Tariff / Value 2 (ETB)</label><input id="dTariff" type="number" step="any" inputmode="decimal" required value="0" oninput="driverCalc()"></div>
+            <div class="field">
+              <label><span>Total Payment (ETB)</span><span class="autotag"><input type="checkbox" id="dAutoAmount" checked onchange="toggleDriverAuto()"> Auto</span></label>
+              <div class="calc-row">
+                <select id="dCalcOp" class="op-select" onchange="driverCalc()" title="Calculation Operation">
+                  <option value="mul">× Multiply</option>
+                  <option value="add">+ Plus</option>
+                  <option value="sub">− Minus</option>
+                  <option value="div">÷ Divide</option>
+                </select>
+                <input id="dAmountInput" type="number" step="any" value="0" readonly oninput="driverCalc()">
+              </div>
+            </div>
+            <div class="field"><label>Payment Method</label><select id="dPayment"><option>Cash</option><option>Bank</option><option>Credit</option><option>Other</option></select></div>
+            <div class="field"><label>Expense (ETB)</label><input id="dExpense" type="number" min="0" step="any" value="0" oninput="driverCalc()"></div>
+            <div class="field"><label><span>Balance (ETB)</span><span class="autotag"><input type="checkbox" id="dAutoBalance" checked onchange="toggleDriverAuto()"> Auto</span></label><input id="dBalanceInput" class="bal-field" type="number" step="any" value="0" readonly></div>
+            <div class="field" style="grid-column:span 2"><label>Remark</label><input id="dRemark" placeholder="Optional note / remark"></div>
+            <div class="buttons">
+              <button type="submit" class="btn save">💾 Save My Trip</button>
+              <button type="button" class="btn clear" onclick="clearDriverTripForm()">↻ Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panelhead">🧾 My FDC Records &amp; Individual Contracts</div>
+          <div class="reportbox" id="driverPortalRecords"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panelhead">🚚 My Trips Table</div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>No</th><th>Truck Plate</th><th>Trailer / Tow Name</th><th>Trailer Plate</th><th>Departure</th><th>Destination</th><th>Customer Name</th><th>Fr No</th><th>FDC NO</th><th>Item</th><th>Dispatched Date</th><th>Qty/L/PCS</th><th>Unit Price/Tariff</th><th>Total Payment</th><th>Expense</th><th>Balance</th><th>Remark</th></tr></thead>
+              <tbody id="myTripRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>JEMAL ALI TRANSPORTATION · Safe Journey... Prosperous Business...</div>
+    <div>33 Drivers · PIN 2438 Open Access · Saved Phone + Own PIN Enabled</div>
+  </footer>
+</div>
+
+<script>
+const MASTER_PIN = "2438";
+const STORAGE_KEYS = {
+  drivers: "jat_drivers_v3",
+  vehicles: "jat_vehicles_v3",
+  trips: "jat_trips_v3",
+  driverDetails: "jat_driver_details_v3",
+  session: "jat_session_v3"
+};
+
+function normPhone(p) {
+  return (p || "").replace(/[^\d+]/g, "").trim();
+}
+
+function buildDefaultDrivers() {
+  const list = [];
+  for (let i = 1; i <= 33; i++) {
+    let pin = String(1000 + i * 73).slice(-4);
+    if (pin === "1122" || pin === MASTER_PIN) pin = String(3000 + i * 37).slice(-4);
+    list.push({
+      id: "drv_" + i,
+      num: i,
+      name: "Driver " + i,
+      phone: "",
+      trailerName: "",
+      truckPlate: "",
+      trailerPlate: "",
+      pin
+    });
+  }
+  return list;
+}
+
+function loadJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveJson(key, val) {
+  localStorage.setItem(key, JSON.stringify(val));
+}
+
+let drivers = loadJson(STORAGE_KEYS.drivers, buildDefaultDrivers());
+if (!Array.isArray(drivers) || drivers.length !== 33) {
+  drivers = buildDefaultDrivers();
+  saveJson(STORAGE_KEYS.drivers, drivers);
+}
+
+let vehicles = loadJson(STORAGE_KEYS.vehicles, []);
+let trips = loadJson(STORAGE_KEYS.trips, []);
+let driverDetails = loadJson(STORAGE_KEYS.driverDetails, {});
+let currentSession = loadJson(STORAGE_KEYS.session, null);
+let activeWorkspaceDriverId = drivers[0].id;
+
+function ensureDriverDetail(driverId) {
+  if (!driverDetails[driverId]) {
+    driverDetails[driverId] = {
+      wheels: "",
+      wheelStatus: "",
+      repName: "",
+      repPhone: "",
+      pdfs: [],
+      fdcRecords: [],
+      contracts: []
+    };
+  }
+  return driverDetails[driverId];
+}
+
+function computeOp(a, b, op) {
+  const x = parseFloat(a) || 0;
+  const y = parseFloat(b) || 0;
+  if (op === "add") return +(x + y).toFixed(4);
+  if (op === "sub") return +(x - y).toFixed(4);
+  if (op === "div") return y !== 0 ? +(x / y).toFixed(4) : 0;
+  return +(x * y).toFixed(4);
+}
+
+function fmtMoney(n) {
+  const num = parseFloat(n) || 0;
+  return num.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " ETB";
+}
+
+function matchingDriversByPhone(phoneRaw) {
+  const nPhone = normPhone(phoneRaw);
+  if (!nPhone) return [];
+  return drivers.filter((d) => normPhone(d.phone) === nPhone);
+}
+
+function onLoginCredInput() {
+  const phoneVal = document.getElementById("loginPhone").value;
+  const pinVal = (document.getElementById("loginPin").value || "").trim();
+  const wrap = document.getElementById("driverSelectWrap");
+  const sel = document.getElementById("loginDriverSelect");
+  const msg = document.getElementById("loginMsg");
+  msg.textContent = "";
+
+  const matches = matchingDriversByPhone(phoneVal);
+  if (matches.length > 1) {
+    sel.innerHTML = matches.map((d) => `<option value="${d.id}">${d.num}. ${d.name} (${d.phone})</option>`).join("");
+    wrap.style.display = "block";
+    return;
+  }
+
+  if (!normPhone(phoneVal) && pinVal && pinVal !== MASTER_PIN) {
+    const pinMatches = drivers.filter((d) => String(d.pin).trim() === pinVal);
+    if (pinMatches.length > 1) {
+      sel.innerHTML = pinMatches.map((d) => `<option value="${d.id}">${d.num}. ${d.name} (${d.phone || "No phone"})</option>`).join("");
+      wrap.style.display = "block";
+      return;
+    }
+  }
+
+  wrap.style.display = "none";
+}
+
+window.jatLogin = function () {
+  const phoneInput = document.getElementById("loginPhone").value;
+  const nPhone = normPhone(phoneInput);
+  const pin = (document.getElementById("loginPin").value || "").trim();
+  const msg = document.getElementById("loginMsg");
+  const sel = document.getElementById("loginDriverSelect");
+  const wrap = document.getElementById("driverSelectWrap");
+
+  msg.textContent = "";
+
+  if (!pin) {
+    msg.textContent = "Please enter your PIN.";
+    return;
+  }
+
+  // 1. If a saved phone number is entered: check saved users for that phone.
+  //    Only that user's own PIN opens it (2438 does NOT open a saved phone number).
+  if (nPhone) {
+    const phoneDrivers = matchingDriversByPhone(nPhone);
+    if (phoneDrivers.length > 0) {
+      let chosen = phoneDrivers[0];
+      if (phoneDrivers.length > 1 && wrap.style.display !== "none" && sel.value) {
+        chosen = phoneDrivers.find((d) => d.id === sel.value) || chosen;
+      }
+      if (String(chosen.pin).trim() === pin) {
+        startSession({
+          role: "driver",
+          driverId: chosen.id,
+          name: chosen.name,
+          phone: chosen.phone,
+          via: "saved-user"
+        });
+        return;
+      } else {
+        msg.textContent = "Wrong PIN for this phone number. Enter this person's own PIN.";
+        return;
+      }
+    }
+
+    msg.textContent = "Phone number not saved yet. Enter PIN 2438 alone to open the website.";
+    return;
+  }
+
+  // 2. PIN alone: "2438" always opens the website normally
+  if (pin === MASTER_PIN) {
+    startSession({
+      role: "admin",
+      name: "Admin",
+      phone: "",
+      via: "pin-2438"
+    });
+    return;
+  }
+
+  // 3. Or if a saved driver's own PIN is entered
+  const pinMatches = drivers.filter((d) => String(d.pin).trim() === pin);
+  if (pinMatches.length === 1) {
+    const drv = pinMatches[0];
+    startSession({
+      role: "driver",
+      driverId: drv.id,
+      name: drv.name,
+      phone: drv.phone,
+      via: "own-pin"
+    });
+    return;
+  }
+  if (pinMatches.length > 1) {
+    let chosen = pinMatches[0];
+    if (wrap.style.display !== "none" && sel.value) {
+      chosen = pinMatches.find((d) => d.id === sel.value) || chosen;
+    }
+    startSession({
+      role: "driver",
+      driverId: chosen.id,
+      name: chosen.name,
+      phone: chosen.phone,
+      via: "own-pin"
+    });
+    return;
+  }
+
+  msg.textContent = "Enter PIN 2438 or a saved user's PIN.";
+};
+
+window.jatLogout = function () {
+  currentSession = null;
+  localStorage.removeItem(STORAGE_KEYS.session);
+  document.getElementById("loginPin").value = "";
+  document.getElementById("loginMsg").textContent = "";
+  document.getElementById("app").style.display = "none";
+  document.getElementById("loginScreen").style.display = "grid";
+};
+
+function startSession(sess) {
+  currentSession = sess;
+  saveJson(STORAGE_KEYS.session, sess);
+  document.getElementById("loginScreen").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  document.getElementById("welcomeName").textContent = sess.name;
+  buildSidebar();
+  if (sess.role === "admin") {
+    showView("newTripDrivers");
+  } else {
+    showView("driverHome");
+  }
+  refreshAll();
+}
+
+function buildSidebar() {
+  const sb = document.getElementById("sidebar");
+  if (!currentSession) return;
+
+  if (currentSession.role === "admin") {
+    sb.innerHTML = `
+      <button class="navbtn newtrip-tab" data-view="newTripDrivers" onclick="showView('newTripDrivers')"><span>🚚</span>33 Drivers</button>
+      <button class="navbtn" data-view="dashboard" onclick="showView('dashboard')"><span>📊</span>Dashboard</button>
+      <button class="navbtn" data-view="drivers" onclick="showView('drivers')"><span>👥</span>Drivers Registry</button>
+      <button class="navbtn" data-view="vehicles" onclick="showView('vehicles')"><span>🚘</span>Vehicles</button>
+      <button class="navbtn" data-view="trips" onclick="showView('trips')"><span>🛣️</span>All Trips</button>
+      <button class="navbtn" data-view="history" onclick="showView('history')"><span>📋</span>Trip History</button>
+      <button class="navbtn" data-view="income" onclick="showView('income')"><span>💰</span>Income Report</button>
+      <button class="navbtn" data-view="expense" onclick="showView('expense')"><span>💵</span>Expense Report</button>
+      <button class="navbtn" data-view="balance" onclick="showView('balance')"><span>⚖️</span>Balance Report</button>
+      <button class="navbtn" data-view="settings" onclick="showView('settings')"><span>⚙️</span>Settings / CSV</button>
+    `;
+  } else {
+    sb.innerHTML = `
+      <button class="navbtn newtrip-tab active" data-view="driverHome" onclick="showView('driverHome')"><span>🚛</span>My Portal</button>
+    `;
+  }
+}
+
+window.showView = function (viewId) {
+  document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+  const target = document.getElementById(viewId);
+  if (target) target.classList.add("active");
+  document.querySelectorAll(".navbtn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.view === viewId);
+  });
+};
+
+function getDriverById(id) {
+  return drivers.find((d) => d.id === id) || drivers[0];
+}
+
+function populateDriverSelects() {
+  const wsSel = document.getElementById("wsDriverSelect");
+  if (wsSel) {
+    wsSel.innerHTML = drivers
+      .map((d) => `<option value="${d.id}">${d.num}. ${d.name}${d.phone ? " (" + d.phone + ")" : ""}</option>`)
+      .join("");
+    wsSel.value = activeWorkspaceDriverId;
+  }
+
+  const vList = document.getElementById("vehiclePlateList");
+  const tList = document.getElementById("trailerPlateList");
+  if (vList) {
+    const plates = [...new Set([...drivers.map((d) => d.truckPlate), ...vehicles.map((v) => v.truckPlate)].filter(Boolean))];
+    vList.innerHTML = plates.map((p) => `<option value="${p}">`).join("");
+  }
+  if (tList) {
+    const tPlates = [...new Set([...drivers.map((d) => d.trailerPlate), ...vehicles.map((v) => v.trailerPlate)].filter(Boolean))];
+    tList.innerHTML = tPlates.map((p) => `<option value="${p}">`).join("");
+  }
+}
+
+window.renderDriverCards = function () {
+  const grid = document.getElementById("driversDirectoryGrid");
+  if (!grid) return;
+  const q = (document.getElementById("driverDirectorySearch").value || "").toLowerCase().trim();
+
+  const filtered = drivers.filter((d) => {
+    if (!q) return true;
+    return (
+      String(d.num).includes(q) ||
+      (d.name || "").toLowerCase().includes(q) ||
+      (d.phone || "").toLowerCase().includes(q) ||
+      (d.truckPlate || "").toLowerCase().includes(q) ||
+      (d.trailerPlate || "").toLowerCase().includes(q) ||
+      (d.trailerName || "").toLowerCase().includes(q)
+    );
+  });
+
+  grid.innerHTML = filtered
+    .map(
+      (d) => `
+      <div class="driver-tile" onclick="openDriverWorkspace('${d.id}')">
+        <div class="driver-tile-top">
+          <span class="driver-num">#${d.num}</span>
+          <span class="driver-plate-pill">${d.truckPlate || "No Plate"}</span>
+        </div>
+        <div class="driver-tile-name">${d.name}</div>
+        <div class="driver-tile-meta">
+          <span>📞 ${d.phone || "Set phone"}</span>
+          <span>🔑 PIN: ${d.pin}</span>
+        </div>
+      </div>
+    `
+    )
+    .join("");
+};
+
+window.openDriverWorkspace = function (driverId) {
+  activeWorkspaceDriverId = driverId;
+  document.getElementById("driversDirectoryView").style.display = "none";
+  document.getElementById("driverWorkspaceView").style.display = "block";
+  populateDriverSelects();
+  loadWorkspaceDriverData(driverId);
+};
+
+window.backTo33Drivers = function () {
+  document.getElementById("driverWorkspaceView").style.display = "none";
+  document.getElementById("driversDirectoryView").style.display = "block";
+  renderDriverCards();
+};
+
+window.switchWorkspaceDriver = function (driverId) {
+  activeWorkspaceDriverId = driverId;
+  loadWorkspaceDriverData(driverId);
+};
+
+window.openDriverUploadComposer = function () {
+  const comp = document.getElementById("driverUploadComposer");
+  comp.style.display = "block";
+  document.getElementById("wsFdc").focus();
+};
+
+function loadWorkspaceDriverData(driverId) {
+  const drv = getDriverById(driverId);
+  const det = ensureDriverDetail(driverId);
+
+  document.getElementById("wsDriverSelect").value = drv.id;
+  document.getElementById("wsHeaderTitle").textContent = `#${drv.num} — ${drv.name}`;
+  document.getElementById("wsHeaderSub").textContent =
+    `Phone: ${drv.phone || "—"} · PIN: ${drv.pin} · Truck Plate: ${drv.truckPlate || "—"} · Trailer / Tow: ${drv.trailerName || "—"} (${drv.trailerPlate || "—"})`;
+
+  document.getElementById("wsDriverName").value = drv.name || "";
+  document.getElementById("wsPhone").value = drv.phone || "";
+  document.getElementById("wsPlate").value = drv.truckPlate || "";
+  document.getElementById("wsTrailerName").value = drv.trailerName || "";
+  document.getElementById("wsTrailerPlate").value = drv.trailerPlate || "";
+  if (!document.getElementById("wsDate").value) {
+    document.getElementById("wsDate").value = new Date().toISOString().slice(0, 10);
+  }
+
+  document.getElementById("dMetaName").value = drv.name || "";
+  document.getElementById("dMetaPhone").value = drv.phone || "";
+  document.getElementById("dMetaTrailerName").value = drv.trailerName || "";
+  document.getElementById("dMetaTruckPlate").value = drv.truckPlate || "";
+  document.getElementById("dMetaTrailerPlate").value = drv.trailerPlate || "";
+  document.getElementById("dMetaWheels").value = det.wheels || "";
+  document.getElementById("dMetaWheelStatus").value = det.wheelStatus || "";
+  document.getElementById("dMetaRepName").value = det.repName || "";
+  document.getElementById("dMetaRepPhone").value = det.repPhone || "";
+
+  renderWorkspacePdfs(det);
+  renderWorkspaceRecords(drv, det);
+}
+
+window.toggleWsAuto = function () {
+  const autoAmt = document.getElementById("wsAutoAmount").checked;
+  const autoBal = document.getElementById("wsAutoBalance").checked;
+  document.getElementById("wsAmountInput").readOnly = autoAmt;
+  document.getElementById("wsBalanceInput").readOnly = autoBal;
+  wsCalc();
+};
+
+window.wsCalc = function () {
+  const qty = document.getElementById("wsQty").value;
+  const tariff = document.getElementById("wsTariff").value;
+  const op = document.getElementById("wsCalcOp").value;
+  const exp = parseFloat(document.getElementById("wsExpense").value) || 0;
+
+  const amtEl = document.getElementById("wsAmountInput");
+  const balEl = document.getElementById("wsBalanceInput");
+
+  if (document.getElementById("wsAutoAmount").checked) {
+    amtEl.value = computeOp(qty, tariff, op);
+  }
+  const totalAmt = parseFloat(amtEl.value) || 0;
+  if (document.getElementById("wsAutoBalance").checked) {
+    balEl.value = +(totalAmt - exp).toFixed(4);
+  }
+};
+
+window.clearWorkspaceForm = function () {
+  document.getElementById("wsEditFdcId").value = "";
+  document.getElementById("wsFdc").value = "";
+  document.getElementById("wsFrNo").value = "";
+  document.getElementById("wsFrom").value = "A/A";
+  document.getElementById("wsTo").value = "";
+  document.getElementById("wsCustomer").value = "Jemal Ali";
+  document.getElementById("wsItem").value = "";
+  document.getElementById("wsQty").value = "0";
+  document.getElementById("wsTariff").value = "0";
+  document.getElementById("wsAmountInput").value = "0";
+  document.getElementById("wsExpense").value = "0";
+  document.getElementById("wsBalanceInput").value = "0";
+  document.getElementById("wsRemark").value = "";
+  document.getElementById("wsContractNote").value = "";
+};
+
+document.getElementById("driverInsideForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const drv = getDriverById(document.getElementById("wsDriverSelect").value || activeWorkspaceDriverId);
+  const det = ensureDriverDetail(drv.id);
+  const editId = document.getElementById("wsEditFdcId").value;
+
+  const newName = document.getElementById("wsDriverName").value.trim() || drv.name;
+  const newPhone = document.getElementById("wsPhone").value.trim();
+  const newPlate = document.getElementById("wsPlate").value.trim();
+  const newTrailerName = document.getElementById("wsTrailerName").value.trim();
+  const newTrailerPlate = document.getElementById("wsTrailerPlate").value.trim();
+
+  drv.name = newName;
+  if (newPhone) drv.phone = newPhone;
+  if (newPlate) drv.truckPlate = newPlate;
+  if (newTrailerName) drv.trailerName = newTrailerName;
+  if (newTrailerPlate) drv.trailerPlate = newTrailerPlate;
+  saveJson(STORAGE_KEYS.drivers, drivers);
+
+  const fdcNo = document.getElementById("wsFdc").value.trim();
+  const frNo = document.getElementById("wsFrNo").value.trim();
+  const from = document.getElementById("wsFrom").value.trim();
+  const to = document.getElementById("wsTo").value.trim();
+  const customer = document.getElementById("wsCustomer").value.trim();
+  const item = document.getElementById("wsItem").value.trim();
+  const date = document.getElementById("wsDate").value;
+  const qty = parseFloat(document.getElementById("wsQty").value) || 0;
+  const tariff = parseFloat(document.getElementById("wsTariff").value) || 0;
+  const amount = parseFloat(document.getElementById("wsAmountInput").value) || 0;
+  const payment = document.getElementById("wsPayment").value;
+  const expense = parseFloat(document.getElementById("wsExpense").value) || 0;
+  const balance = parseFloat(document.getElementById("wsBalanceInput").value) || 0;
+  const remark = document.getElementById("wsRemark").value.trim();
+  const contractNote = document.getElementById("wsContractNote").value.trim();
+
+  const recordId = editId || ("fdc_" + Date.now());
+  const fdcObj = {
+    id: recordId,
+    driverId: drv.id,
+    driverName: drv.name,
+    phone: drv.phone,
+    truckPlate: drv.truckPlate,
+    trailerName: drv.trailerName,
+    trailerPlate: drv.trailerPlate,
+    fdcNo,
+    frNo,
+    from,
+    to,
+    customer,
+    item,
+    date,
+    qty,
+    tariff,
+    amount,
+    payment,
+    expense,
+    balance,
+    remark
+  };
+
+  if (editId) {
+    det.fdcRecords = det.fdcRecords.map((r) => (r.id === editId ? fdcObj : r));
+    trips = trips.map((t) => (t.id === editId ? fdcObj : t));
+  } else {
+    det.fdcRecords.unshift(fdcObj);
+    trips.unshift(fdcObj);
+  }
+
+  if (contractNote) {
+    det.contracts.unshift({
+      id: "cnt_" + Date.now(),
+      driverId: drv.id,
+      driverName: drv.name,
+      parties: `${drv.name} & Jemal Ali Transportation`,
+      note: contractNote,
+      date: date || new Date().toISOString().slice(0, 10)
+    });
+  }
+
+  saveJson(STORAGE_KEYS.driverDetails, driverDetails);
+  saveJson(STORAGE_KEYS.trips, trips);
+  clearWorkspaceForm();
+  loadWorkspaceDriverData(drv.id);
+  refreshAll();
+  alert("Saved inside " + drv.name);
+});
+
+window.editWorkspaceFdc = function (driverId, id) {
+  const det = ensureDriverDetail(driverId);
+  const rec = det.fdcRecords.find((r) => r.id === id);
+  if (!rec) return;
+  openDriverUploadComposer();
+  document.getElementById("wsEditFdcId").value = rec.id;
+  document.getElementById("wsDriverName").value = rec.driverName || "";
+  document.getElementById("wsPhone").value = rec.phone || "";
+  document.getElementById("wsPlate").value = rec.truckPlate || "";
+  document.getElementById("wsTrailerName").value = rec.trailerName || "";
+  document.getElementById("wsTrailerPlate").value = rec.trailerPlate || "";
+  document.getElementById("wsFdc").value = rec.fdcNo || "";
+  document.getElementById("wsFrNo").value = rec.frNo || "";
+  document.getElementById("wsFrom").value = rec.from || "A/A";
+  document.getElementById("wsTo").value = rec.to || "";
+  document.getElementById("wsCustomer").value = rec.customer || "Jemal Ali";
+  document.getElementById("wsItem").value = rec.item || "";
+  document.getElementById("wsDate").value = rec.date || "";
+  document.getElementById("wsQty").value = rec.qty ?? 0;
+  document.getElementById("wsTariff").value = rec.tariff ?? 0;
+  document.getElementById("wsAmountInput").value = rec.amount ?? 0;
+  document.getElementById("wsPayment").value = rec.payment || "Cash";
+  document.getElementById("wsExpense").value = rec.expense ?? 0;
+  document.getElementById("wsBalanceInput").value = rec.balance ?? 0;
+  document.getElementById("wsRemark").value = rec.remark || "";
+};
+
+window.deleteWorkspaceFdc = function (driverId, id) {
+  if (!confirm("Delete this FDC record?")) return;
+  const det = ensureDriverDetail(driverId);
+  det.fdcRecords = det.fdcRecords.filter((r) => r.id !== id);
+  trips = trips.filter((t) => t.id !== id);
+  saveJson(STORAGE_KEYS.driverDetails, driverDetails);
+  saveJson(STORAGE_KEYS.trips, trips);
+  loadWorkspaceDriverData(driverId);
+  refreshAll();
+};
+
+window.deleteWorkspaceContract = function (driverId, id) {
+  if (!confirm("Delete this contract note?")) return;
+  const det = ensureDriverDetail(driverId);
+  det.contracts = det.contracts.filter((c) => c.id !== id);
+  saveJson(STORAGE_KEYS.driverDetails, driverDetails);
+  loadWorkspaceDriverData(driverId);
+};
+
+window.saveDriverMeta = function () {
+  const drv = getDriverById(activeWorkspaceDriverId);
+  const det = ensureDriverDetail(drv.id);
+
+  drv.name = document.getElementById("dMetaName").value.trim() || drv.name;
+  drv.phone = document.getElementById("dMetaPhone").value.trim();
+  drv.trailerName = document.getElementById("dMetaTrailerName").value.trim();
+  drv.truckPlate = document.getElementById("dMetaTruckPlate").value.trim();
+  drv.trailerPlate = document.getElementById("dMetaTrailerPlate").value.trim();
+
+  det.wheels = document.getElementById("dMetaWheels").value.trim();
+  det.wheelStatus = document.getElementById("dMetaWheelStatus").value.trim();
+  det.repName = document.getElementById("dMetaRepName").value.trim();
+  det.repPhone = document.getElementById("dMetaRepPhone").value.trim();
+
+  if (drv.truckPlate && !vehicles.some((v) => v.truckPlate === drv.truckPlate)) {
+    vehicles.push({
+      id: "veh_" + Date.now(),
+      truckPlate: drv.truckPlate,
+      trailerName: drv.trailerName,
+      trailerPlate: drv.trailerPlate,
+      type: det.wheels || "Truck",
+      capacity: "",
+      status: det.wheelStatus || "Active"
+    });
+    saveJson(STORAGE_KEYS.vehicles, vehicles);
+  }
+
+  saveJson(STORAGE_KEYS.drivers, drivers);
+  saveJson(STORAGE_KEYS.driverDetails, driverDetails);
+  loadWorkspaceDriverData(drv.id);
+  refreshAll();
+  alert("Saved driver details.");
+};
+
+window.handleDriverPdfUpload = function (ev) {
+  const files = Array.from(ev.target.files || []);
+  if (!files.length) return;
+  const det = ensureDriverDetail(activeWorkspaceDriverId);
+
+  files.forEach((file) => {
+    const reader = new FileReader();
+    reader.onload = function () {
+      det.pdfs.unshift({
+        id: "pdf_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        name: file.name,
+        dataUrl: reader.result,
+        uploadedAt: new Date().toLocaleDateString()
+      });
+      saveJson(STORAGE_KEYS.driverDetails, driverDetails);
+      renderWorkspacePdfs(det);
+    };
+    reader.readAsDataURL(file);
+  });
+  ev.target.value = "";
+};
+
+window.deleteDriverPdf = function (pdfId) {
+  const det = ensureDriverDetail(activeWorkspaceDriverId);
+  det.pdfs = det.pdfs.filter((p) => p.id !== pdfId);
+  saveJson(STORAGE_KEYS.driverDetails, driverDetails);
+  renderWorkspacePdfs(det);
+};
+
+function renderWorkspacePdfs(det) {
+  const box = document.getElementById("driverPdfList");
+  if (!box) return;
+  if (!det.pdfs || !det.pdfs.length) {
+    box.innerHTML = `<div class="empty-note">No PDF uploaded yet for this driver.</div>`;
+    return;
+  }
+  box.innerHTML = det.pdfs
+    .map(
+      (p) => `
+      <div class="pdf-item">
+        <span>📄 <b>${p.name}</b> <small>(${p.uploadedAt})</small></span>
+        <div>
+          <a class="pdf-link" href="${p.dataUrl}" download="${p.name}">Download</a> ·
+          <button type="button" class="pdf-link" style="color:#e4242b" onclick="deleteDriverPdf('${p.id}')">Remove</button>
+        </div>
+      </div>
+    `
+    )
+    .join("");
+}
+
+function renderWorkspaceRecords(drv, det) {
+  const fdcBox = document.getElementById("wsFdcList");
+  const cntBox = document.getElementById("wsContractsList");
+
+  if (!det.fdcRecords || !det.fdcRecords.length) {
+    fdcBox.innerHTML = `<div class="empty-note">No FDC records saved for ${drv.name} yet.</div>`;
+  } else {
+    fdcBox.innerHTML = det.fdcRecords
+      .map(
+        (r) => `
+        <div class="entry-card">
+          <div class="entry-head">
+            <span>FDC #${r.fdcNo || "—"} (Fr: ${r.frNo || "—"})</span>
+            <div>
+              <button type="button" class="smallbtn edit" onclick="editWorkspaceFdc('${drv.id}','${r.id}')">Edit</button>
+              <button type="button" class="smallbtn del" onclick="deleteWorkspaceFdc('${drv.id}','${r.id}')">Delete</button>
+            </div>
+          </div>
+          <div class="entry-meta">
+            Route: <b>${r.from || "—"} → ${r.to || "—"}</b> · Item: ${r.item || "—"} · Date: ${r.date || "—"}<br>
+            Payment: <b>${fmtMoney(r.amount)}</b> · Expense: ${fmtMoney(r.expense)} · Balance: <b>${fmtMoney(r.balance)}</b>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  if (!det.contracts || !det.contracts.length) {
+    cntBox.innerHTML = `<div class="empty-note">No individual contract notes saved for ${drv.name} &amp; Jemal Ali Transportation yet.</div>`;
+  } else {
+    cntBox.innerHTML = det.contracts
+      .map(
+        (c) => `
+        <div class="entry-card">
+          <div class="entry-head">
+            <span class="contract-parties">${c.parties || drv.name + " & Jemal Ali Transportation"}</span>
+            <button type="button" class="smallbtn del" onclick="deleteWorkspaceContract('${drv.id}','${c.id}')">Delete</button>
+          </div>
+          <div class="entry-meta">${c.note}<br><small>Date: ${c.date}</small></div>
+        </div>
+      `
+      )
+      .join("");
+  }
+}
+
+/* Drivers Registry Table */
+function renderDriversRegistry() {
+  const tbody = document.getElementById("driverRows");
+  if (!tbody) return;
+  tbody.innerHTML = drivers
+    .map(
+      (d, idx) => `
+      <tr>
+        <td><b>${d.num}</b></td>
+        <td><input id="regName_${idx}" value="${d.name}" style="padding:6px;width:150px"></td>
+        <td><input id="regPhone_${idx}" value="${d.phone || ""}" placeholder="09..." style="padding:6px;width:135px"></td>
+        <td><input id="regTrailerName_${idx}" value="${d.trailerName || ""}" placeholder="Trailer name" style="padding:6px;width:140px"></td>
+        <td><input id="regTruck_${idx}" value="${d.truckPlate || ""}" placeholder="Truck plate" style="padding:6px;width:120px"></td>
+        <td><input id="regTrailer_${idx}" value="${d.trailerPlate || ""}" placeholder="Trailer plate" style="padding:6px;width:120px"></td>
+        <td><input id="regPin_${idx}" value="${d.pin}" maxlength="6" style="padding:6px;width:85px;font-weight:bold"></td>
+        <td><button type="button" class="smallbtn openbtn" onclick="saveRegistryRow(${idx})">Save</button></td>
+      </tr>
+    `
+    )
+    .join("");
+}
+
+window.saveRegistryRow = function (idx) {
+  const d = drivers[idx];
+  if (!d) return;
+  const nextPin = (document.getElementById("regPin_" + idx).value || "").trim();
+  if (!nextPin || nextPin === "1122" || nextPin === MASTER_PIN) {
+    alert("Choose a unique PIN (not 1122 or 2438).");
+    return;
+  }
+  d.name = document.getElementById("regName_" + idx).value.trim() || ("Driver " + d.num);
+  d.phone = document.getElementById("regPhone_" + idx).value.trim();
+  d.trailerName = document.getElementById("regTrailerName_" + idx).value.trim();
+  d.truckPlate = document.getElementById("regTruck_" + idx).value.trim();
+  d.trailerPlate = document.getElementById("regTrailer_" + idx).value.trim();
+  d.pin = nextPin;
+  saveJson(STORAGE_KEYS.drivers, drivers);
+  refreshAll();
+  alert("Saved driver #" + d.num + " (" + d.name + ")");
+};
+
+/* Vehicles Table */
+function renderVehiclesTable() {
+  const tbody = document.getElementById("vehicleRows");
+  const countEl = document.getElementById("vehicleCount");
+  if (!tbody) return;
+  if (countEl) countEl.textContent = vehicles.length;
+  if (!vehicles.length) {
+    tbody.innerHTML = `<tr><td colspan="8">No vehicles registered yet. Saving a driver's truck plate or meta adds vehicles here.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = vehicles
+    .map(
+      (v, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td><b>${v.truckPlate || "—"}</b></td>
+        <td>${v.trailerName || "—"}</td>
+        <td>${v.trailerPlate || "—"}</td>
+        <td>${v.type || "Truck"}</td>
+        <td>${v.capacity || "—"}</td>
+        <td>${v.status || "Active"}</td>
+        <td><button type="button" class="smallbtn del" onclick="deleteVehicle('${v.id}')">Delete</button></td>
+      </tr>
+    `
+    )
+    .join("");
+}
+
+window.deleteVehicle = function (id) {
+  vehicles = vehicles.filter((v) => v.id !== id);
+  saveJson(STORAGE_KEYS.vehicles, vehicles);
+  renderVehiclesTable();
+  populateDriverSelects();
+};
+
+/* Driver Portal Trip Form & Records */
+window.toggleDriverAuto = function () {
+  document.getElementById("dAmountInput").readOnly = document.getElementById("dAutoAmount").checked;
+  document.getElementById("dBalanceInput").readOnly = document.getElementById("dAutoBalance").checked;
+  driverCalc();
+};
+
+window.driverCalc = function () {
+  const qty = document.getElementById("dQty").value;
+  const tariff = document.getElementById("dTariff").value;
+  const op = document.getElementById("dCalcOp").value;
+  const exp = parseFloat(document.getElementById("dExpense").value) || 0;
+  const amtEl = document.getElementById("dAmountInput");
+  const balEl = document.getElementById("dBalanceInput");
+
+  if (document.getElementById("dAutoAmount").checked) {
+    amtEl.value = computeOp(qty, tariff, op);
+  }
+  const totalAmt = parseFloat(amtEl.value) || 0;
+  if (document.getElementById("dAutoBalance").checked) {
+    balEl.value = +(totalAmt - exp).toFixed(4);
+  }
+};
+
+window.clearDriverTripForm = function () {
+  document.getElementById("driverTripForm").reset();
+  document.getElementById("dFrom").value = "A/A";
+  document.getElementById("dCustomer").value = "Jemal Ali";
+  document.getElementById("dDate").value = new Date().toISOString().slice(0, 10);
+  document.getElementById("dQty").value = "0";
+  document.getElementById("dTariff").value = "0";
+  document.getElementById("dAmountInput").value = "0";
+  document.getElementById("dExpense").value = "0";
+  document.getElementById("dBalanceInput").value = "0";
+};
+
+document.getElementById("driverTripForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (!currentSession || currentSession.role !== "driver") return;
+  const drv = getDriverById(currentSession.driverId);
+  const det = ensureDriverDetail(drv.id);
+
+  const rec = {
+    id: "trip_" + Date.now(),
+    driverId: drv.id,
+    driverName: drv.name,
+    phone: drv.phone,
+    truckPlate: document.getElementById("dPlate").value.trim(),
+    trailerName: document.getElementById("dTrailerName").value.trim(),
+    trailerPlate: document.getElementById("dTrailerPlate").value.trim(),
+    from: document.getElementById("dFrom").value.trim(),
+    to: document.getElementById("dTo").value.trim(),
+    customer: document.getElementById("dCustomer").value.trim(),
+    frNo: document.getElementById("dFrNo").value.trim(),
+    fdcNo: document.getElementById("dFdc").value.trim(),
+    item: document.getElementById("dItem").value.trim(),
+    date: document.getElementById("dDate").value,
+    qty: parseFloat(document.getElementById("dQty").value) || 0,
+    tariff: parseFloat(document.getElementById("dTariff").value) || 0,
+    amount: parseFloat(document.getElementById("dAmountInput").value) || 0,
+    payment: document.getElementById("dPayment").value,
+    expense: parseFloat(document.getElementById("dExpense").value) || 0,
+    balance: parseFloat(document.getElementById("dBalanceInput").value) || 0,
+    remark: document.getElementById("dRemark").value.trim()
+  };
+
+  trips.unshift(rec);
+  det.fdcRecords.unshift(rec);
+  saveJson(STORAGE_KEYS.trips, trips);
+  saveJson(STORAGE_KEYS.driverDetails, driverDetails);
+  clearDriverTripForm();
+  refreshAll();
+  alert("Trip saved.");
+});
+
+/* Render Trips, Reports & CSV */
+function tripRowHtml(t, idx, includeDriverCols) {
+  const drvCols = includeDriverCols
+    ? `<td>${t.driverName || "—"}</td><td>${t.phone || "—"}</td>`
+    : "";
+  return `
+    <tr>
+      <td>${idx + 1}</td>
+      <td>${t.truckPlate || "—"}</td>
+      <td>${t.trailerName || "—"}</td>
+      <td>${t.trailerPlate || "—"}</td>
+      ${drvCols}
+      <td>${t.from || "—"}</td>
+      <td>${t.to || "—"}</td>
+      <td>${t.customer || "—"}</td>
+      <td>${t.frNo || "—"}</td>
+      <td>${t.fdcNo || "—"}</td>
+      <td>${t.item || "—"}</td>
+      <td>${t.date || "—"}</td>
+      <td>${t.qty ?? 0}</td>
+      <td>${t.tariff ?? 0}</td>
+      <td><b>${fmtMoney(t.amount)}</b></td>
+      <td>${fmtMoney(t.expense)}</td>
+      <td><b>${fmtMoney(t.balance)}</b></td>
+      <td>${t.remark || ""}</td>
+    </tr>
+  `;
+}
+
+function refreshAll() {
+  populateDriverSelects();
+  renderDriverCards();
+  renderDriversRegistry();
+  renderVehiclesTable();
+
+  const activeDriversCount = drivers.filter((d) => d.phone || d.truckPlate || (d.name && !d.name.startsWith("Driver "))).length;
+  const totalPayment = trips.reduce((s, t) => s + (parseFloat(t.amount) || 0), 0);
+  const totalExpense = trips.reduce((s, t) => s + (parseFloat(t.expense) || 0), 0);
+  const totalBalance = trips.reduce((s, t) => s + (parseFloat(t.balance) || 0), 0);
+
+  if (document.getElementById("driverCount")) document.getElementById("driverCount").textContent = activeDriversCount || 33;
+  if (document.getElementById("tripCount")) document.getElementById("tripCount").textContent = trips.length;
+  if (document.getElementById("incomeTotal")) document.getElementById("incomeTotal").textContent = fmtMoney(totalPayment);
+  if (document.getElementById("expenseTotal")) document.getElementById("expenseTotal").textContent = fmtMoney(totalExpense);
+  if (document.getElementById("balanceTotal")) document.getElementById("balanceTotal").textContent = fmtMoney(totalBalance);
+
+  const allRowsHtml = trips.length
+    ? trips.map((t, i) => tripRowHtml(t, i, true)).join("")
+    : `<tr><td colspan="19">No trips recorded yet.</td></tr>`;
+
+  ["dashboardAllRows", "tripsPageRows", "historyRows"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = allRowsHtml;
+  });
+
+  if (document.getElementById("incomeReport")) {
+    document.getElementById("incomeReport").innerHTML = `<p><b>Total Trip Payment (Income):</b> ${fmtMoney(totalPayment)}</p><p><b>Total Trips:</b> ${trips.length}</p>`;
+  }
+  if (document.getElementById("expenseReport")) {
+    document.getElementById("expenseReport").innerHTML = `<p><b>Total Recorded Expenses:</b> ${fmtMoney(totalExpense)}</p>`;
+  }
+  if (document.getElementById("balanceReport")) {
+    document.getElementById("balanceReport").innerHTML = `<p><b>Net Balance:</b> ${fmtMoney(totalBalance)}</p>`;
+  }
+
+  if (currentSession && currentSession.role === "driver") {
+    const myTrips = trips.filter((t) => t.driverId === currentSession.driverId);
+    const det = ensureDriverDetail(currentSession.driverId);
+    const myAmt = myTrips.reduce((s, t) => s + (parseFloat(t.amount) || 0), 0);
+    const myExp = myTrips.reduce((s, t) => s + (parseFloat(t.expense) || 0), 0);
+    const myBal = myTrips.reduce((s, t) => s + (parseFloat(t.balance) || 0), 0);
+
+    document.getElementById("myTripCount").textContent = myTrips.length;
+    document.getElementById("myAmount").textContent = fmtMoney(myAmt);
+    document.getElementById("myExpense").textContent = fmtMoney(myExp);
+    document.getElementById("myBalance").textContent = fmtMoney(myBal);
+
+    document.getElementById("myTripRows").innerHTML = myTrips.length
+      ? myTrips.map((t, i) => tripRowHtml(t, i, false)).join("")
+      : `<tr><td colspan="17">No trips for your account yet.</td></tr>`;
+
+    const fdcSummary = det.fdcRecords && det.fdcRecords.length
+      ? det.fdcRecords.map((r) => `<p>• <b>FDC #${r.fdcNo || "—"}</b> (${r.from || "—"} → ${r.to || "—"}) — ${fmtMoney(r.amount)}</p>`).join("")
+      : `<p>No FDC records assigned yet.</p>`;
+    const cntSummary = det.contracts && det.contracts.length
+      ? det.contracts.map((c) => `<p>• <b>${c.parties}:</b> ${c.note}</p>`).join("")
+      : `<p>No individual contract notes assigned yet.</p>`;
+
+    document.getElementById("driverPortalRecords").innerHTML =
+      `<div><b>Assigned FDCs:</b>${fdcSummary}</div><hr><div><b>Individual Contracts:</b>${cntSummary}</div>`;
+  }
+}
+
+window.exportCSV = function () {
+  const headers = ["No","Truck Plate","Trailer Name","Trailer Plate","Driver Name","Phone","From","To","Customer","Fr No","FDC No","Item","Date","Qty","Tariff","Total Payment","Expense","Balance","Remark"];
+  const rows = trips.map((t, i) => [
+    i + 1, t.truckPlate, t.trailerName, t.trailerPlate, t.driverName, t.phone,
+    t.from, t.to, t.customer, t.frNo, t.fdcNo, t.item, t.date,
+    t.qty, t.tariff, t.amount, t.expense, t.balance, t.remark
+  ].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
+  const csv = [headers.join(","), ...rows].join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "jemal-ali-transportation-trips.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+};
+
+// Init defaults
+document.getElementById("wsDate").value = new Date().toISOString().slice(0, 10);
+document.getElementById("dDate").value = new Date().toISOString().slice(0, 10);
+
+if (currentSession && currentSession.role) {
+  startSession(currentSession);
+}
+</script>
+</body>
+</html>
